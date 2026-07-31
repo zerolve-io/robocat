@@ -18,7 +18,7 @@ jobs:
   deploy-preview:
     name: Deploy Preview
     needs: ci
-    runs-on: [self-hosted, macOS, ARM64]
+    runs-on: ${{ vars.RUNNER_LABEL || 'ubuntu-latest' }}
     if: github.ref == 'refs/heads/develop'
     steps:
       - uses: actions/checkout@v4
@@ -32,16 +32,6 @@ jobs:
           node-version: '22'
           cache: 'pnpm'
 
-      - name: Get pnpm store directory
-        id: pnpm-cache
-        run: echo "STORE_PATH=$(pnpm store path --silent)" >> $GITHUB_OUTPUT
-
-      - uses: actions/cache@v4
-        with:
-          path: ${{ steps.pnpm-cache.outputs.STORE_PATH }}
-          key: ${{ runner.os }}-pnpm-${{ hashFiles('**/pnpm-lock.yaml') }}
-          restore-keys: |
-            ${{ runner.os }}-pnpm-
 
       - run: pnpm install --frozen-lockfile
 
@@ -57,7 +47,7 @@ jobs:
   deploy-production:
     name: Deploy Production
     needs: ci
-    runs-on: [self-hosted, macOS, ARM64]
+    runs-on: ${{ vars.RUNNER_LABEL || 'ubuntu-latest' }}
     if: github.ref == 'refs/heads/main'
     steps:
       - uses: actions/checkout@v4
@@ -71,16 +61,6 @@ jobs:
           node-version: '22'
           cache: 'pnpm'
 
-      - name: Get pnpm store directory
-        id: pnpm-cache
-        run: echo "STORE_PATH=$(pnpm store path --silent)" >> $GITHUB_OUTPUT
-
-      - uses: actions/cache@v4
-        with:
-          path: ${{ steps.pnpm-cache.outputs.STORE_PATH }}
-          key: ${{ runner.os }}-pnpm-${{ hashFiles('**/pnpm-lock.yaml') }}
-          restore-keys: |
-            ${{ runner.os }}-pnpm-
 
       - run: pnpm install --frozen-lockfile
 
