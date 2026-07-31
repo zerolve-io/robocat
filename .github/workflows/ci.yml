@@ -35,7 +35,6 @@ jobs:
           node-version: '22'
           cache: 'pnpm'
 
-
       - run: pnpm install --frozen-lockfile
 
       - name: Lint
@@ -61,7 +60,6 @@ jobs:
         with:
           node-version: '22'
           cache: 'pnpm'
-
 
       - run: pnpm install --frozen-lockfile
 
