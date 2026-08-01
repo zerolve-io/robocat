@@ -1,6 +1,7 @@
-import { mkdir, copyFile, rm, access } from 'node:fs/promises';
+import { mkdir, copyFile, access } from 'node:fs/promises';
 import { constants } from 'node:fs';
 import path from 'node:path';
+import process from 'node:process';
 
 const dist = path.resolve(process.cwd(), 'dist');
 
@@ -34,5 +35,5 @@ await ensurePrettyRoute('tips', 'tips.html');
 await ensurePrettyRoute('updates', 'updates.html');
 
 // Optional: keep output tidy if desired (leave the .html files for direct access + debugging)
-// If you want to remove them, uncomment:
+// If you want to remove them, add `rm` to the node:fs/promises import above and uncomment:
 // await rm(path.join(dist, 'play.html'));
